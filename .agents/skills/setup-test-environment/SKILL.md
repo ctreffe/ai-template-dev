@@ -5,6 +5,10 @@ description: Define or reconstruct a project-owned test environment from a porta
 
 # Setup Test Environment
 
+Before choosing tooling or proposing installation, follow
+[TOOLS.md](../../../TOOLS.md) and consult the catalog and host inventory
+via `TOOLS.local.md`. Keep the project's declared test environment.
+
 Keep environment readiness separate from test coverage. Use this workflow for
 a requested setup task; a missing dependency discovered during another task is
 not authority to install it. Read local engineering, data and execution rules.
