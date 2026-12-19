@@ -20,8 +20,7 @@ content change creates a new file governed through `materials/`.
 
 Use `CATALOG.md` for safe metadata about files and unchanged external services,
 datasets or URLs. Use ignored `CATALOG.local.md` when filenames, paths or
-details are sensitive, and `PATHS.local.md` for device-specific resolution of
-logical external locations.
+details are sensitive, and `PATHS.local.md` for independent source paths.
 Assistant access, Git versioning and external sharing remain separate
 maintainer decisions.
 
@@ -34,6 +33,6 @@ provenance.
 ## Ordinary synchronized root
 
 Use repository-root storage.local.json for the ordinary external project area;
-input/materials PATHS.local.md files are for independent sources or explicit legacy
-migration only. Preserve domain overrides and existing access/provider limits.
+reserve input/materials PATHS.local.md for independent sources.
+Preserve domain overrides and existing access and provider limits.
 See SYNCHRONIZED_STORAGE.md at the repository root.

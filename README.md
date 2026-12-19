@@ -175,6 +175,7 @@ read only a matching detail section when needed.
 | [`test-code`](.agents/skills/test-code/SKILL.md) | Explicit | Agree a bounded test plan and retain attempts and failures in one ignored local report. |
 | [`setup-test-environment`](.agents/skills/setup-test-environment/SKILL.md) | Agent or explicit | Define or reconstruct a requested test environment; distinguish readiness from operational tests. |
 | [`manage-external-storage`](.agents/skills/manage-external-storage/SKILL.md) | Explicit | Set up optional external storage, connect a host or check selected local files. |
+| [`update-session`](.agents/skills/update-session/SKILL.md) | Explicit | Refresh an approved one-way session copy of current working-tree sources on demand. |
 | [`manage-restricted-storage`](.agents/skills/manage-restricted-storage/SKILL.md) | Explicit | Manage a restricted area and approved metadata while preserving fixture, runtime and effect boundaries. |
 | [`investigate-question`](.agents/skills/investigate-question/SKILL.md) | Explicit | Investigate concrete project questions, assess each used source and save a [research report](templates/RESEARCH_REPORT.md) with optional data. |
 | [`sync-template`](.agents/skills/sync-template/SKILL.md) | Explicit | Compare a derived project with its verified source template and adopt selected updates while preserving project adaptations. |
@@ -199,9 +200,9 @@ selection. The normal lean initialization path remains available.
 Place newly received files in `input/intake/` before deciding how they may be used. Record safe metadata, provenance and the resulting classification in `input/CATALOG.md`; use the ignored `input/CATALOG.local.md` when filenames, paths or other details are themselves sensitive.
 
 Catalog unchanged external services, datasets and URLs even when their content
-remains outside the repository. Use stable public URLs directly and resolve
-logical private or device-specific locations through ignored
-`input/PATHS.local.md`.
+remains outside the repository. Use stable public URLs directly.
+Map the ordinary sync root in ignored `storage.local.json`. Reserve
+`input/PATHS.local.md` for independent sources.
 
 - **`input/intake/`** is the ignored arrival area for files that have not yet been classified. Presence never authorizes assistant access.
 - **`input/restricted/`** is ignored and reserved for files that only the maintainer, or explicitly approved local checks, may inspect.
@@ -241,8 +242,8 @@ Every cataloged material is assistant-readable. Record provenance and creation
 or transformation in `materials/CATALOG.md`, using `Based on` input or material
 IDs. Store files as **`local`** in ignored `materials/local/`, as
 **`versioned`** in `materials/versioned/`, or as **`external`** at a stable
-logical location in the catalog. Resolve external locations per machine in
-ignored `materials/PATHS.local.md`, copied from the versioned example.
+logical location in the catalog. Use ignored `storage.local.json` for sync
+and `materials/PATHS.local.md` for independent sources.
 
 Access does not authorize Git versioning or sharing. Promote a material to
 source, tests, fixtures or configuration only when that location better

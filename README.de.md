@@ -182,6 +182,7 @@ lies bei Bedarf nur den passenden Detailabschnitt.
 | [`test-code`](.agents/skills/test-code/SKILL.md) | Explizit | Stimmt einen abgegrenzten Testplan ab und erhält Versuche sowie Fehler in einem ignorierten lokalen Bericht. |
 | [`setup-test-environment`](.agents/skills/setup-test-environment/SKILL.md) | Agent oder explizit | Definiert oder rekonstruiert eine angefragte Testumgebung; trennt Betriebsbereitschaft von operativen Tests. |
 | [`manage-external-storage`](.agents/skills/manage-external-storage/SKILL.md) | Explizit | Richtet optionalen externen Speicher ein, bindet einen Host an oder prüft ausgewählte lokale Dateien. |
+| [`update-session`](.agents/skills/update-session/SKILL.md) | Explizit | Aktualisiert auf ausdrücklichen Aufruf eine freigegebene Session-Kopie des aktuellen Arbeitsstands. |
 | [`manage-restricted-storage`](.agents/skills/manage-restricted-storage/SKILL.md) | Explizit | Verwaltet einen gesperrten Bereich und freigegebene Metadaten unter Wahrung der Fixture-, Laufzeit- und Effektgrenzen. |
 | [`investigate-question`](.agents/skills/investigate-question/SKILL.md) | Explizit | Recherchiert konkrete Projektfragen, bewertet jede verwendete Quelle und speichert einen [Recherchebericht](templates/RESEARCH_REPORT.md) mit optionalen Daten. |
 | [`sync-template`](.agents/skills/sync-template/SKILL.md) | Explizit | Vergleicht ein abgeleitetes Projekt mit seinem verifizierten Quelltemplate und übernimmt ausgewählte Änderungen unter Erhalt der Projektanpassungen. |
@@ -207,9 +208,9 @@ Initialisierungsweg bleibt verfügbar.
 Lege neu erhaltene Dateien zunächst in `input/intake/` ab, bevor über ihre Verwendung entschieden wird. Dokumentiere sichere Metadaten, Provenienz und Klassifizierung in `input/CATALOG.md`; verwende die ignorierte Datei `input/CATALOG.local.md`, wenn Dateinamen, Pfade oder andere Angaben selbst sensibel sind.
 
 Katalogisiere unveränderte externe Dienste, Datensätze und URLs auch dann, wenn
-ihre Inhalte außerhalb des Repositorys bleiben. Nutze stabile öffentliche URLs
-direkt und löse logische private oder gerätespezifische Orte über die ignorierte
-`input/PATHS.local.md` auf.
+ihre Inhalte außerhalb des Repositorys bleiben. Nutze stabile öffentliche URLs direkt.
+Ordne den Sync-Projektordner über die ignorierte `storage.local.json` zu.
+Verwende `input/PATHS.local.md` nur für unabhängige Quellen.
 
 - **`input/intake/`** ist der ignorierte Eingangsbereich für noch nicht klassifizierte Dateien. Ihre bloße Anwesenheit erlaubt keinen Zugriff durch den Assistant.
 - **`input/restricted/`** ist ignoriert und für Dateien bestimmt, die nur der Maintainer oder ausdrücklich freigegebene lokale Prüfungen lesen dürfen.
@@ -253,8 +254,8 @@ Provenienz und Erstellung oder Transformation in `materials/CATALOG.md` und
 verwende `Based on` mit Input- oder Material-IDs. Speichere Dateien als
 **`local`** im ignorierten `materials/local/`, als **`versioned`** in
 `materials/versioned/` oder als **`external`** an einem stabilen logischen Ort
-im Katalog. Löse externe Orte je Rechner über die ignorierte
-`materials/PATHS.local.md` auf, ausgehend von der versionierten Beispieldatei.
+im Katalog. Verwende die ignorierte `storage.local.json` für den Sync-Projektordner
+und `materials/PATHS.local.md` für unabhängige Quellen.
 
 Zugriff autorisiert weder Git-Versionierung noch Weitergabe. Überführe Material
 erst dann in Source, Tests, Fixtures oder Konfiguration, wenn dieser Ort seine

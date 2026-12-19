@@ -21,7 +21,7 @@ The catalog records three storage states:
   logical location in `CATALOG.md`.
 
 Copy `PATHS.local.example.md` to the ignored `PATHS.local.md` for
-device-specific paths. Do not version credentials, private share tokens or
+independent source paths. Do not version credentials, private share tokens or
 absolute local paths.
 
 Examples include sanitized reproduction files, transformed exports, reviewed
@@ -41,7 +41,9 @@ retain schema and record/field provenance; publication remains separate.
 ## Research storage and reuse
 
 New research reports and generated data sources stay outside Git by default.
-Prefer `sync:<project-id>/materials/research/` only when that project's mapping,
+Prefer `sync:<project-id>/<work-unit>/materials/research/`.
+Use `shared` for cross-unit material. Omit the unit for single-unit projects.
+Use sync only when the project's mapping,
 identity and approved write/provider scope already cover these materials and
 the destination is locally available. Use the selected project's existing
 catalog and ignored mapping; do not discover cloud folders or set up storage
@@ -67,6 +69,6 @@ problem actually needs attention.
 ## Ordinary synchronized root
 
 Use repository-root storage.local.json for the ordinary external project area;
-input/materials PATHS.local.md files are for independent sources or explicit legacy
-migration only. Preserve domain overrides and existing access/provider limits.
+reserve input/materials PATHS.local.md for independent sources.
+Preserve domain overrides and existing access and provider limits.
 See SYNCHRONIZED_STORAGE.md at the repository root.
